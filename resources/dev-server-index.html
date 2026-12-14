@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  Info page of the Vite dev server (served by vite/index.ts at "/").
+  vite/support.ts replaces these placeholders before sending it:
+    {{ APP_URL }}    link to the WordPress site (from APP_URL)
+    {{ DEV_URL }}    dev server URL, the same one written to the hot file
+    {{ BUILD_DIR }}  build folder (the buildDir option)
+  Every value is HTML-escaped before it is inserted.
+  Styles are inlined so the page stands alone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Vite · WordPress</title>
+    <style>
+      :root {
+        --ink: #22221f;
+        --paper: #fcfcf8;
+        --desktop: #deded8;
+        --muted: #52524c;
+        --line: #bdbdb5;
+        --ok: #2f7d32;
+        --mono: "Courier New", Courier, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: var(--ink);
+        background-color: var(--desktop);
+        background-image: radial-gradient(#8d8d85 0.55px, transparent 0.55px);
+        background-size: 3px 3px;
+        font-family: Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 5px;
+      }
+
+      code {
+        font-family: var(--mono);
+      }
+
+      /* Menu bar */
+      .menu {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 43px;
+        padding: 0 18px;
+        background: var(--paper);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.35px;
+      }
+
+      .menu-label {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Desktop + window */
+      main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 38px 18px 60px;
+      }
+
+      .window {
+        width: 100%;
+        max-width: 560px;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .titlebar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 33px;
+        padding: 0 10px;
+        border-bottom: 2px solid var(--ink);
+        user-select: none;
+      }
+
+      .window-control,
+      .window-zoom {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border: 1.5px solid var(--ink);
+        background: var(--paper);
+      }
+
+      .window-zoom {
+        position: relative;
+      }
+
+      .window-zoom::after {
+        content: "";
+        position: absolute;
+        inset: 2px 2px 4px 2px;
+        border: 1px solid var(--ink);
+      }
+
+      .title-lines {
+        flex: 1;
+        min-width: 0;
+        height: 15px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--ink) 0,
+          var(--ink) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      }
+
+      .window-title {
+        min-width: 0;
+        overflow: hidden;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .window-body {
+        padding: 27px 22px;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 17px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.7px;
+      }
+
+      .status::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border: 1.5px solid var(--ink);
+        background: var(--ok);
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: 30px;
+        line-height: 1.1;
+        letter-spacing: -1.3px;
+      }
+
+      .lead {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 10px 18px;
+        margin: 0;
+        padding: 18px 22px;
+        border-top: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      dt {
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .note {
+        margin: 25px 0 0;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      @media (min-width: 768px) {
+        .menu {
+          padding: 0 30px;
+        }
+
+        main {
+          padding: 65px 30px 90px;
+        }
+
+        .window-body {
+          padding: 36px 40px 32px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        dl {
+          padding: 20px 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="menu">
+      <span class="brand">
+        <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 3h28v36H10zM8 39h32v6H8zM15 8h18v21H15zM15 34h5m7 0h6" />
+            <path d="M20 15v4m8-4v4m-8 4h8" />
+          </g>
+        </svg>
+        Vite · WordPress
+      </span>
+      <span class="menu-label">dev server</span>
+    </header>
+
+    <main>
+      <div>
+        <section class="window" aria-labelledby="title">
+          <div class="titlebar">
+            <span class="window-control" aria-hidden="true"></span>
+            <span class="title-lines" aria-hidden="true"></span>
+            <span class="window-title">vite — dev server</span>
+            <span class="title-lines" aria-hidden="true"></span>
+            <span class="window-zoom" aria-hidden="true"></span>
+          </div>
+
+          <div class="window-body">
+            <p class="status">RUNNING</p>
+            <h1 id="title">Vite dev server is running</h1>
+            <p class="lead">It only serves assets. Open the site to see it.</p>
+          </div>
+
+          <dl>
+            <dt>Site</dt>
+            <dd>{{ APP_URL }}</dd>
+
+            <dt>Assets</dt>
+            <dd><code>{{ DEV_URL }}</code></dd>
+          </dl>
+        </section>
+
+        <p class="note">
+          Without the <code>hot</code> file, WordPress loads the assets from
+          <code>{{ BUILD_DIR }}/</code>.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

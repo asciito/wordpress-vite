@@ -1,0 +1,13 @@
+{
+  "assets/js/ok.js": {
+    "file": "assets/ok-1234.js",
+    "css": ["assets/ok-1234.css", "../../../secret.css", "https://evil.example/x.css", 42]
+  },
+  "assets/js/traversal.js": { "file": "../../wp-config.php" },
+  "assets/js/absolute.js": { "file": "/etc/passwd" },
+  "assets/js/remote.js": { "file": "https://evil.example/x.js" },
+  "assets/js/protocol.js": { "file": "//evil.example/x.js" },
+  "assets/js/script.js": { "file": "javascript:alert(1)" },
+  "assets/js/no-file.js": { "src": "assets/js/no-file.js" },
+  "assets/js/not-an-object.js": "assets/x.js"
+}

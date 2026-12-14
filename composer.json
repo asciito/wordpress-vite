@@ -1,0 +1,69 @@
+{
+    "name": "asciito/wordpress-vite",
+    "description": "Vite for WordPress themes and plugins: HMR through a hot file in development, a manifest in production.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "wordpress",
+        "vite",
+        "hmr",
+        "assets",
+        "theme",
+        "plugin"
+    ],
+    "homepage": "https://github.com/asciito/wordpress-vite",
+    "support": {
+        "issues": "https://github.com/asciito/wordpress-vite/issues",
+        "source": "https://github.com/asciito/wordpress-vite"
+    },
+    "authors": [
+        {
+            "name": "Ayax Córdova",
+            "homepage": "https://github.com/asciito"
+        }
+    ],
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Asciito\\WordPressVite\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Asciito\\WordPressVite\\Tests\\": "tests/php/"
+        }
+    },
+    "scripts": {
+        "test": "pest --test-directory=tests/php",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "composer/installers": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require-dev": {
+        "aaemnnosttv/wp-sqlite-db": "^1.3",
+        "laravel/pint": "^1.18",
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "roots/wordpress-no-content": ">=6.5",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    }
+}

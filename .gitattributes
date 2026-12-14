@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+# Generated: keep it out of diffs and language statistics.
+/dist/** linguist-generated=true -diff
+
+# Left out of the archive Composer downloads: only src/, dist/, resources/
+# and the documents a user needs are installed.
+/.github            export-ignore
+/tests              export-ignore
+/vite               export-ignore
+/.editorconfig      export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/AGENTS.md          export-ignore
+/CONTRIBUTING.md    export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/phpstan.neon       export-ignore
+/phpunit.xml        export-ignore
+/pint.json          export-ignore
+/tsconfig.json      export-ignore
+/vite.config.ts     export-ignore
+
+# Not in git, but Composer copies them when the package is installed from a local
+# folder (a "path" repository), which reads these rules and not .gitignore.
+/vendor             export-ignore
+/node_modules       export-ignore
+/composer.lock      export-ignore
+/.phpunit.cache     export-ignore
