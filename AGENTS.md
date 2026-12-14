@@ -17,10 +17,11 @@ A Composer package with two halves that share files on disk, never code:
 - Before you finish, run all of these and make sure they pass:
   `composer check`, `npm run check`, `npm test`.
 - If you touched `vite/` or `resources/`, run `npm run build` and include `dist/`.
-- Add a line under `## [Unreleased]` in `CHANGELOG.md`.
+- Do not edit `CHANGELOG.md`: it is generated from commit messages on release.
+  Write commit messages and pull request titles that read well as changelog lines.
 - Update `README.md` when the public API or the behaviour changes.
-- Commit messages follow Conventional Commits. Do not tag or publish: the maintainer
-  releases.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `perf:`, `feat!:` for a
+  breaking change). Do not tag or publish: the maintainer releases.
 
 ## Rules
 
@@ -51,12 +52,12 @@ A Composer package with two halves that share files on disk, never code:
 
 ## Where things are
 
-| Need to change…                            | Look at                                          |
-| ------------------------------------------ | ------------------------------------------------ |
-| How assets are enqueued                    | `src/Vite.php`                                   |
-| How the theme or plugin is found           | `src/Project.php`                                |
-| What a valid hot file or manifest is       | `src/HotFile.php`, `src/Manifest.php`            |
-| Dev server, hot file, build settings       | `vite/index.ts`                                  |
-| Globs, `.env` reading, info page rendering | `vite/support.ts`                                |
-| The test WordPress                         | `tests/php/bootstrap.php`, `tests/php/fixtures/` |
-| CI and releases                            | `.github/workflows/`                             |
+| Need to change…                            | Look at                                                  |
+| ------------------------------------------ | -------------------------------------------------------- |
+| How assets are enqueued                    | `src/Vite.php`                                           |
+| How the theme or plugin is found           | `src/Project.php`                                        |
+| What a valid hot file or manifest is       | `src/HotFile.php`, `src/Manifest.php`                    |
+| Dev server, hot file, build settings       | `vite/index.ts`                                          |
+| Globs, `.env` reading, info page rendering | `vite/support.ts`                                        |
+| The test WordPress                         | `tests/php/bootstrap.php`, `tests/php/fixtures/`         |
+| CI and releases                            | `.github/workflows/`, `scripts/release.sh`, `cliff.toml` |

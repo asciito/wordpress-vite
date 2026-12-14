@@ -251,7 +251,8 @@ Contributions are welcome. In short:
 2. `composer install && npm install`.
 3. Make your change, with tests.
 4. `composer check && npm run check && npm test`.
-5. Add a line to `CHANGELOG.md` under `Unreleased`, and open a pull request.
+5. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org)
+   title, like `fix: keep the port in the hot file`. It becomes the changelog line.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the details: how the tests run, the code style,
 and how releases are made.

@@ -15,6 +15,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pull-request-title:
+    name: Pull request title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The title becomes the squashed commit and the CHANGELOG.md line (see cliff.toml).
+      - name: Follows Conventional Commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|docs|test|ci|chore|refactor|style|build|revert)(\([a-z0-9-]+\))?!?: [^ ].*[^.]$'
+
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::The title \"$TITLE\" must look like \"fix: keep the port in the hot file\". See CONTRIBUTING.md."
+            exit 1
+          fi
+
   js:
     name: Vite plugin (check, test, build)
     runs-on: ubuntu-latest

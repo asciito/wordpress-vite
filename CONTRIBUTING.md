@@ -57,13 +57,31 @@ and a real dev server on throwaway projects under `tests/js/.tmp`.
 3. Add or update tests. A bug fix starts with a test that fails without the fix.
 4. If you changed `vite/`, run `npm run build` and commit `dist/`. CI fails when `dist/`
    does not match the source.
-5. Add a line under `## [Unreleased]` in `CHANGELOG.md`, in the right group: Added,
-   Changed, Deprecated, Removed, Fixed or Security.
-6. Run `composer check`, `npm run check` and `npm test`.
-7. Open the pull request against `main` and fill in the template.
+5. Run `composer check`, `npm run check` and `npm test`.
+6. Open the pull request against `main` and fill in the template. Do not edit
+   `CHANGELOG.md`.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org):
-`feat: …`, `fix: …`, `docs: …`, `test: …`, `chore: …`.
+### Titles and the changelog
+
+Pull requests are merged with **Squash and merge**: each one becomes a single commit on
+`main`, named after the pull request title. When a version is released,
+[git-cliff](https://git-cliff.org) turns those commits into the `CHANGELOG.md` section.
+
+So the title must follow [Conventional Commits](https://www.conventionalcommits.org) and
+read well to a user. CI checks the format.
+
+| Title starts with                                                  | Changelog group              | Version bump (before 1.0) |
+| ------------------------------------------------------------------ | ---------------------------- | ------------------------- |
+| `feat:`                                                            | Added                        | minor                     |
+| `fix:`                                                             | Fixed                        | patch                     |
+| `perf:`                                                            | Changed                      | patch                     |
+| `feat(security):`, `fix(security):`                                | Security                     | as `feat` / `fix`         |
+| `feat!:`, `fix!:` (breaking)                                       | Changed, marked **Breaking** | minor                     |
+| `docs:`, `test:`, `ci:`, `chore:`, `refactor:`, `style:`, `build:` | not listed                   | none                      |
+
+Good: `fix: keep the port in the hot file`. Not good: `fix: stuff`, `Update Vite.php`.
+
+To see what the next release will say: `npm run changelog`.
 
 ### Code style
 
@@ -97,25 +115,33 @@ through `esc_url_raw()` before it reaches WordPress.
 Versions follow [Semantic Versioning](https://semver.org). Composer reads the version
 from the git tag; `composer.json` has no `version` field.
 
-1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD` and add a
-   new, empty `## [Unreleased]` above it. Commit it to `main`.
-2. Tag and push:
+1. On an up-to-date `main`, preview the notes and the suggested version:
 
    ```sh
-   git tag -s vx.y.z -m "vx.y.z"
-   git push origin main vx.y.z
+   npm run changelog
+   npx git-cliff --bumped-version
    ```
 
-3. The `Release` workflow runs every check, reads the notes for that version from
+2. Prepare the release:
+
+   ```sh
+   npm run release -- x.y.z   # or just `npm run release` for the suggested version
+   ```
+
+   It writes the section into `CHANGELOG.md` with git-cliff, commits it as
+   `docs: release x.y.z` and creates the tag `vx.y.z`, both signed. It pushes nothing.
+   To reword the notes, write the `## [x.y.z] - YYYY-MM-DD` section by hand and commit it
+   first: the script then uses it as is.
+
+3. Push: `git push origin main vx.y.z`.
+4. The `Release` workflow runs every check, reads the notes for that version from
    `CHANGELOG.md` and publishes the GitHub release. It fails if the changelog has no
    section for the tag.
-4. Packagist picks the tag up through its GitHub hook.
+5. Packagist picks the tag up through its GitHub hook.
 
 A tag with a suffix, like `v1.2.0-beta.1`, is published as a pre-release.
 
-### First release only
+### Packagist (once)
 
-1. Create the public repository `asciito/wordpress-vite` on GitHub and push `main`.
-2. Release `v0.1.0` as described above.
-3. Sign in to [packagist.org](https://packagist.org) with GitHub, choose **Submit**, and
-   enter the repository URL. Check that the GitHub hook is active on the package page.
+Sign in to [packagist.org](https://packagist.org) with GitHub, choose **Submit**, and
+enter the repository URL. Check that the GitHub hook is active on the package page.

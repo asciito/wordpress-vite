@@ -17,10 +17,13 @@
     "build": "vp pack",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "test": "vp test run"
+    "test": "vp test run",
+    "changelog": "git-cliff --unreleased",
+    "release": "bash scripts/release.sh"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "git-cliff": "^2.14.2",
     "vite-plus": "1.10.0"
   },
   "overrides": {
