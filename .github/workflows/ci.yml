@@ -60,7 +60,7 @@ jobs:
 
       - run: composer validate --strict
 
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
 
       - name: Code style
         run: composer lint
@@ -101,7 +101,7 @@ jobs:
         if: matrix.wordpress != 'latest'
         run: composer require --dev --no-update "roots/wordpress-no-content:~${{ matrix.wordpress }}.0"
 
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
         with:
           dependency-versions: highest
 
