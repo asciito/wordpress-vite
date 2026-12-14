@@ -1,0 +1,21 @@
+# Dependencies and caches
+/vendor
+/node_modules
+/.phpunit.cache
+/composer.lock
+
+# Test output
+/tests/js/.tmp
+
+# Vite's hot file, written while `vite dev` runs
+hot
+
+# Local environment
+.env
+.env.*
+
+# Editors and operating systems
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db

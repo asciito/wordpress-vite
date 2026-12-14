@@ -1,0 +1,14 @@
+{
+  "assets/css/app.css": {
+    "file": "assets/app-B1x2y3z4.css",
+    "src": "assets/css/app.css",
+    "isEntry": true
+  },
+  "assets/js/app.js": {
+    "file": "assets/app-C5d6e7f8.js",
+    "name": "app",
+    "src": "assets/js/app.js",
+    "isEntry": true,
+    "css": ["assets/app-D9g0h1i2.css", "assets/vendor-E3j4k5l6.css"]
+  }
+}
